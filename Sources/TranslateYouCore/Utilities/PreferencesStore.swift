@@ -4,9 +4,9 @@ import Foundation
 
 /// Protocol matching upstream `EngineSettingsProvider`.
 public protocol EngineSettingsProvider: AnyObject, Sendable {
-    func getApiUrl(engine: any TranslationEngine) -> String?
-    func getApiKey(engine: any TranslationEngine) -> String?
-    func getSelectedModel(engine: any TranslationEngine) -> String?
+    func getApiUrl(engine: TranslationEngine) -> String?
+    func getApiKey(engine: TranslationEngine) -> String?
+    func getSelectedModel(engine: TranslationEngine) -> String?
 }
 
 /// Enumeration of boolean/string preferences keys matching upstream `Preferences.kt`.
@@ -286,7 +286,7 @@ public final class PreferencesStore: EngineSettingsProvider, @unchecked Sendable
 
     // MARK: - EngineSettingsProvider
 
-    public func getApiUrl(engine: any TranslationEngine) -> String? {
+    public func getApiUrl(engine: TranslationEngine) -> String? {
         guard let raw = optionalString(for: PreferenceKey.apiUrl(engineName: engine.name)) else {
             return nil
         }
@@ -301,7 +301,7 @@ public final class PreferencesStore: EngineSettingsProvider, @unchecked Sendable
         setString(PreferencesStore.normalizedBaseURL(url), for: PreferenceKey.apiUrl(engineName: engineName))
     }
 
-    public func getApiKey(engine: any TranslationEngine) -> String? {
+    public func getApiKey(engine: TranslationEngine) -> String? {
         optionalString(for: PreferenceKey.apiKey(engineName: engine.name))
     }
 
@@ -313,7 +313,7 @@ public final class PreferencesStore: EngineSettingsProvider, @unchecked Sendable
         setString(apiKey.trimmingCharacters(in: .whitespacesAndNewlines), for: PreferenceKey.apiKey(engineName: engineName))
     }
 
-    public func getSelectedModel(engine: any TranslationEngine) -> String? {
+    public func getSelectedModel(engine: TranslationEngine) -> String? {
         optionalString(for: PreferenceKey.selectedModel(engineName: engine.name))
     }
 

@@ -235,6 +235,7 @@ struct InstancePresetSheet: View {
 }
 
 /// Voice / speech input sheet powered by native Apple Speech framework.
+@MainActor
 struct VoiceInputSheet: View {
     let palette: TranslatePalette
     let onTranscript: (String) -> Void

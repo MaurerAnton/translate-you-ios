@@ -178,7 +178,9 @@ public struct SwitchPreferenceRow: View {
 
     public var body: some View {
         PreferenceRow(title: title, summary: summary, palette: palette) {
-            Toggle("", isOn: isOn)
+            Toggle(isOn: isOn) {
+                EmptyView()
+            }
                 .labelsHidden()
                 .tint(palette.primary)
                 .accessibilityIdentifier(accessibilityId)

@@ -5,6 +5,7 @@ import UIKit
 import TranslateYouCore
 
 /// Image Translation OCR Language Settings screen ported from upstream `TessSettings.kt` + `TessSettingsRow.kt`.
+@MainActor
 struct OCRSettingsSheet: View {
     @StateObject private var viewModel: OCRViewModel
     let palette: TranslatePalette

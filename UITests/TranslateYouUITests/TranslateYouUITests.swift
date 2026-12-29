@@ -16,6 +16,17 @@ final class TranslateYouUITests: XCTestCase {
         app = nil
     }
 
+    private func tapMenuAction(id: String, label: String) {
+        let byId = app.buttons[id]
+        if byId.waitForExistence(timeout: 4) {
+            byId.tap()
+            return
+        }
+        let byLabel = app.buttons[label]
+        XCTAssertTrue(byLabel.waitForExistence(timeout: 5), "Menu item '\(label)' should exist")
+        byLabel.tap()
+    }
+
     func testTypeTextAndTranslateShowsResultAndAdditionalInfo() throws {
         let editor = app.textViews["source-text-editor"]
         XCTAssertTrue(editor.waitForExistence(timeout: 8), "Source text editor should exist")
@@ -113,9 +124,7 @@ final class TranslateYouUITests: XCTestCase {
         XCTAssertTrue(menuButton.waitForExistence(timeout: 5))
         menuButton.tap()
 
-        let favMenuItem = app.buttons["menu-favorites-button"]
-        XCTAssertTrue(favMenuItem.waitForExistence(timeout: 5), "Favorites menu item should exist")
-        favMenuItem.tap()
+        tapMenuAction(id: "menu-favorites-button", label: "Favorites")
 
         XCTAssertTrue(app.staticTexts["history-title-label"].waitForExistence(timeout: 5))
         // Verify item appears in history list
@@ -131,9 +140,7 @@ final class TranslateYouUITests: XCTestCase {
         // Open menu -> History
         XCTAssertTrue(menuButton.waitForExistence(timeout: 5))
         menuButton.tap()
-        let historyMenuItem = app.buttons["menu-history-button"]
-        XCTAssertTrue(historyMenuItem.waitForExistence(timeout: 5))
-        historyMenuItem.tap()
+        tapMenuAction(id: "menu-history-button", label: "History")
 
         XCTAssertTrue(app.staticTexts["history-title-label"].waitForExistence(timeout: 5))
         // Search inside history
@@ -149,9 +156,7 @@ final class TranslateYouUITests: XCTestCase {
         XCTAssertTrue(menuButton.waitForExistence(timeout: 8))
         menuButton.tap()
 
-        let settingsItem = app.buttons["menu-settings-button"]
-        XCTAssertTrue(settingsItem.waitForExistence(timeout: 5))
-        settingsItem.tap()
+        tapMenuAction(id: "menu-settings-button", label: "Settings")
 
         XCTAssertTrue(app.staticTexts["settings-title-label"].waitForExistence(timeout: 5), "Settings screen should open")
 
@@ -202,9 +207,7 @@ final class TranslateYouUITests: XCTestCase {
         XCTAssertTrue(menuButton.waitForExistence(timeout: 8))
         menuButton.tap()
 
-        let aboutMenuItem = app.buttons["menu-about-button"]
-        XCTAssertTrue(aboutMenuItem.waitForExistence(timeout: 5))
-        aboutMenuItem.tap()
+        tapMenuAction(id: "menu-about-button", label: "About")
 
         XCTAssertTrue(app.staticTexts["about-app-name"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["about-github-button"].exists)

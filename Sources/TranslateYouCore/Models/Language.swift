@@ -286,7 +286,7 @@ public enum LanguageCatalog {
         "uk": "ukr", "ur": "urd", "uz": "uzb", "ve": "ven", "vi": "vie",
         "vo": "vol", "wa": "wln", "wo": "wol", "xh": "xho", "yi": "yid",
         "yo": "yor", "za": "zha", "zh": "zho", "zu": "zul",
-        "ast": "ast", "arg": "arg", "oc": "oci", "srd": "srd", "nds": "nds"
+        "ast": "ast", "arg": "arg", "srd": "srd", "nds": "nds"
     ]
 
     public static let iso3ToIso2: [String: String] = {
