@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 import Foundation
+import Combine
 import Vision
 
 /// Represents an on-device OCR language pack entry.

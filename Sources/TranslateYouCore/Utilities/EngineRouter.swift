@@ -109,7 +109,7 @@ public final class EngineRouter: Sendable {
 
         throw TranslationEngineError.serverError(
             statusCode: 502,
-            message: "All translation engines failed. Last error: \(failures.values.last ?? "unknown")"
+            message: "All translation engines failed. Last error: \(failures.last?.value ?? "unknown")"
         )
     }
 

@@ -33,7 +33,7 @@ public final class AppContainer: ObservableObject {
             prefs.compactHistory = false
             prefs.showAdditionalInfo = true
             prefs.selectedEngineName = "Mozhi"
-            prefs.simTranslationEnabled = false
+            prefs.simultaneousTranslation = false
             let tempDir = FileManager.default.temporaryDirectory
                 .appendingPathComponent("TranslateYouUITest-\(UUID().uuidString)", isDirectory: true)
             let store = historyStore ?? HistoryStore(directoryURL: tempDir, preferences: prefs)

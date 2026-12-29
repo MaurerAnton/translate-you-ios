@@ -125,7 +125,7 @@ public final class PapagoEngine: TranslationEngine {
     public override func getLanguages() async throws -> [Language] {
         let url = try buildURL(path: "")
         let page = try await http.sendString(url: url)
-        let codes = RegexHelper.allFirstGroups(pattern: #"\"LANG_(\w{2})\""#, in: page)
+        let codes = RegexHelper.allFirstGroups(pattern: #"\\"LANG_(\w{2})\\""#, in: page)
         var seen = Set<String>()
         var result: [Language] = []
         for raw in codes {

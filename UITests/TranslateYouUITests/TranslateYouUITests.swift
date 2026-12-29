@@ -129,7 +129,7 @@ final class TranslateYouUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["history-title-label"].waitForExistence(timeout: 5))
         // Verify item appears in history list
         let favTextPredicate = NSPredicate(format: "label CONTAINS %@", "Bonjour le monde")
-        let rowText = app.staticTexts.matching(favTextPredicate).firstMatch
+        let rowText = app.descendants(matching: .any).matching(favTextPredicate).firstMatch
         XCTAssertTrue(rowText.waitForExistence(timeout: 5), "Saved favorite should appear in Favorites list")
 
         // Go back
@@ -148,7 +148,7 @@ final class TranslateYouUITests: XCTestCase {
         XCTAssertTrue(historySearch.waitForExistence(timeout: 5))
         historySearch.tap()
         historySearch.typeText("Bonjour")
-        XCTAssertTrue(app.staticTexts.matching(favTextPredicate).firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any).matching(favTextPredicate).firstMatch.waitForExistence(timeout: 5))
     }
 
     func testOpenSettingsSwitchEngineAndToggleSimultaneousTranslation() throws {
@@ -161,9 +161,14 @@ final class TranslateYouUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["settings-title-label"].waitForExistence(timeout: 5), "Settings screen should open")
 
         // Switch engine
-        let translateWithLabel = app.staticTexts["Translate with"]
-        XCTAssertTrue(translateWithLabel.waitForExistence(timeout: 5))
-        translateWithLabel.tap()
+        let engineButton = app.buttons["selected-engine-row"]
+        if engineButton.waitForExistence(timeout: 4) {
+            engineButton.tap()
+        } else {
+            let translateWithLabel = app.staticTexts["Translate with"]
+            XCTAssertTrue(translateWithLabel.waitForExistence(timeout: 5))
+            translateWithLabel.tap()
+        }
 
         let libreOption = app.buttons["engine-option-LibreTranslate"]
         XCTAssertTrue(libreOption.waitForExistence(timeout: 5), "LibreTranslate option should appear")
@@ -171,7 +176,7 @@ final class TranslateYouUITests: XCTestCase {
 
         // Verify selected engine updated
         let summaryPredicate = NSPredicate(format: "label CONTAINS %@", "LibreTranslate")
-        let selectedSummary = app.staticTexts.matching(summaryPredicate).firstMatch
+        let selectedSummary = app.descendants(matching: .any).matching(summaryPredicate).firstMatch
         XCTAssertTrue(selectedSummary.waitForExistence(timeout: 5))
         expectation(for: summaryPredicate, evaluatedWith: selectedSummary, handler: nil)
         waitForExpectations(timeout: 5)
@@ -186,12 +191,12 @@ final class TranslateYouUITests: XCTestCase {
         simToggle.tap()
 
         // Open About from settings
-        let aboutRow = app.otherElements["settings-about-row"]
-        for _ in 0..<6 where !aboutRow.isHittable {
+        let aboutButton = app.buttons["settings-about-row"]
+        for _ in 0..<6 where !aboutButton.isHittable {
             scrollView.swipeUp()
         }
-        if aboutRow.exists && aboutRow.isHittable {
-            aboutRow.tap()
+        if aboutButton.exists && aboutButton.isHittable {
+            aboutButton.tap()
         } else {
             app.staticTexts["About"].tap()
         }
