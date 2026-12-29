@@ -69,6 +69,7 @@ public final class EngineRouter: Sendable {
         )
         var failures: [String: String] = [:]
         var attempted: [String] = []
+        var lastFailureMessage: String = "unknown"
 
         for engine in ordered {
             attempted.append(engine.name)
@@ -93,6 +94,7 @@ public final class EngineRouter: Sendable {
                 let result = try await engine.translate(query: query, source: source, target: target)
                 if result.translatedText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     failures[engine.name] = "Empty translation"
+                    lastFailureMessage = "Empty translation"
                     continue
                 }
                 cache.store(result, for: key)
@@ -104,12 +106,13 @@ public final class EngineRouter: Sendable {
                 )
             } catch {
                 failures[engine.name] = error.localizedDescription
+                lastFailureMessage = error.localizedDescription
             }
         }
 
         throw TranslationEngineError.serverError(
             statusCode: 502,
-            message: "All translation engines failed. Last error: \(failures.last?.value ?? "unknown")"
+            message: "All translation engines failed. Last error: \(lastFailureMessage)"
         )
     }
 
