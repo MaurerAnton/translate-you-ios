@@ -1,0 +1,19 @@
+Translate You for iOS - Attribution and Upstream Notice
+======================================================
+
+This iOS application is a native Swift/SwiftUI port of Translate You (Android),
+originally created by You Apps (Bnyro) and contributors.
+
+Upstream Repository: https://github.com/you-apps/TranslateYou
+Upstream Commit Ported: 5edfcf2cca9dbcd0f373be130bae37e015a970d6 (5edfcf2)
+Upstream License: GNU General Public License v3.0 only (GPL-3.0-only)
+Upstream Copyright: Copyright (c) You Apps and contributors
+
+Original Icon Design:
+App icon adapted from upstream You Apps / Translate You icon asset
+(icon design by M00NJ, licensed under GPL-3.0-only).
+
+Port License
+------------
+This native iOS port is licensed under the GNU General Public License v3.0
+only (GPL-3.0-only). See the LICENSE file for the complete license text.

@@ -1,0 +1,12 @@
+.DS_Store
+build/
+build-test/
+build-ios/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+__pycache__/
+*.pyc
